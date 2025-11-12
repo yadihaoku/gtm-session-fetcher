@@ -525,6 +525,8 @@ typedef void (^GTMSessionFetcherTestBlock)(GTMSessionFetcher *fetcherToTest,
 // |userAgentCached| is NO.
 @property(atomic, readonly, copy) NSString *userAgent;
 
+@property(atomic, readonly, copy) NSString *customUserAgentID;
+
 @end
 
 /// Provides a User-Agent string that is known at the time the fetcher is created.

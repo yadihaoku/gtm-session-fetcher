@@ -21,6 +21,13 @@
 #import "GTMSessionFetcher/GTMSessionFetcherService.h"
 #import "GTMSessionFetcherService+Internal.h"
 
+#import "GTMSessionFetcher/GTMGlobal.h"
+#import "GTMSessionFetcher/GTMExtend.h"
+
+/// 定义全局对象（初始为nil）
+id<CustomUAProvider> GlobalCustomUAProvider = nil;
+
+
 #if TARGET_OS_OSX && GTMSESSION_RECONNECT_BACKGROUND_SESSIONS_ON_LAUNCH
 // To reconnect background sessions on Mac outside +load requires importing and linking
 // AppKit to access the NSApplicationDidFinishLaunching symbol.
@@ -4803,10 +4810,22 @@ NSString *GTMFetcherSystemVersionString(void) {
   if (!userAgent) {
     // This might invoke `GTMFetcherStandardUserAgentString()` more than once if two threads enter
     // here concurrently, but the result will be the same for both.
-    userAgent = GTMFetcherStandardUserAgentString(_bundle);
-    self.cachedUserAgent = userAgent;
+      NSString *identifier = [self customUserAgentID];
+      if (identifier == nil){
+          userAgent = GTMFetcherStandardUserAgentString(_bundle);
+      }else{
+          userAgent = identifier;
+      }
+//    self.cachedUserAgent = userAgent;
   }
   return userAgent;
+}
+
+-(NSString *)customUserAgentID {
+    if (nil != GlobalCustomUAProvider){
+        return [GlobalCustomUAProvider getUserAgent];
+    }
+    return nil;
 }
 
 @end
