@@ -565,6 +565,9 @@ void GTMSessionFetcherAssertValidSelector(id _Nullable obj, SEL _Nullable sel, .
 // clean up any string being added to the user agent.
 NSString *GTMFetcherStandardUserAgentString(NSBundle *_Nullable bundle);
 
+
+NSString *GTMCustomUserAgentID();
+
 // Make a generic name and version for the current application, like
 // com.example.MyApp/1.2.3 relying on the bundle identifier and the
 // CFBundleShortVersionString or CFBundleVersion.

@@ -4810,30 +4810,36 @@ NSString *GTMFetcherSystemVersionString(void) {
   if (!userAgent) {
     // This might invoke `GTMFetcherStandardUserAgentString()` more than once if two threads enter
     // here concurrently, but the result will be the same for both.
-      NSString *identifier = [self customUserAgentID];
-      if (identifier == nil){
-          userAgent = GTMFetcherStandardUserAgentString(_bundle);
-      }else{
-          userAgent = identifier;
-      }
+    userAgent = GTMFetcherStandardUserAgentString(_bundle);
+      // do not cached
 //    self.cachedUserAgent = userAgent;
   }
   return userAgent;
 }
 
 -(NSString *)customUserAgentID {
-    if (nil != GlobalCustomUAProvider){
-        return [GlobalCustomUAProvider getUserAgent];
-    }
-    return nil;
+    return GTMCustomUserAgentID();
 }
 
 @end
 
 NSString *GTMFetcherStandardUserAgentString(NSBundle *_Nullable bundle) {
-  NSString *result = [NSString stringWithFormat:@"%@ %@", GTMFetcherApplicationIdentifier(bundle),
+    NSString *customUA = GTMCustomUserAgentID();
+    
+    if (customUA != nil){
+        return customUA;
+    }
+    
+    NSString *result = [NSString stringWithFormat:@"%@ %@", GTMFetcherApplicationIdentifier(bundle),
                                                 GTMFetcherSystemVersionString()];
-  return result;
+    return result;
+}
+
+NSString * GTMCustomUserAgentID() {
+    if (nil != GlobalCustomUAProvider){
+        return [GlobalCustomUAProvider getUserAgent];
+    }
+    return nil;
 }
 
 NSString *GTMFetcherApplicationIdentifier(NSBundle *_Nullable bundle) {
