@@ -4846,6 +4846,11 @@ NSString *GTMFetcherApplicationIdentifier(NSBundle *_Nullable bundle) {
   @synchronized([GTMSessionFetcher class]) {
     static NSMutableDictionary *sAppIDMap = nil;
 
+      NSString *customUA = GTMCustomUserAgentID();
+      if(customUA != nil){
+          return customUA;
+      }
+      
     // If there's a bundle ID, use that; otherwise, use the process name
     if (bundle == nil) {
       bundle = [NSBundle mainBundle];
